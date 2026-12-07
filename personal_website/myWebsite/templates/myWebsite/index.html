@@ -162,7 +162,7 @@
                     <h2>Questions? <span>We've got answers.</span></h2>
                     <div class="chat-preview">
                         <span class="chat-icon">✦</span>
-                        <div><h3>AI Chat Assistant</h3><p>Coming soon — intelligent answers, 24/7.</p></div>
+                        <div><h3>AI Chat Assistant</h3><p>Ask about services, projects, or career guidance.</p></div>
                     </div>
                 </div>
                 <div class="faq-list reveal">
@@ -202,6 +202,36 @@
             </div>
         </section>
     </main>
+
+    <div class="chat-widget" data-chat-url="{% url 'chat' %}">
+        <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+            <header class="chat-panel-header">
+                <div class="chat-avatar" aria-hidden="true">A</div>
+                <div><h2 id="chat-title">Amul's Assistant</h2><p>Here to answer your questions</p></div>
+                <button class="chat-close" type="button" aria-label="Close chat">×</button>
+            </header>
+            <div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+                <p class="chat-message assistant-message">Hi! Ask me about Amul's services, projects, or career guidance.</p>
+            </div>
+            <div class="chat-suggestions" aria-label="Suggested questions">
+                <button type="button">What services do you offer?</button>
+                <button type="button">Tell me about your projects</button>
+                <button type="button">How can I get in touch?</button>
+            </div>
+            <form class="chat-form">
+                {% csrf_token %}
+                <label class="sr-only" for="chat-input">Your message</label>
+                <input id="chat-input" name="message" type="text" maxlength="1000" placeholder="Type your question..." autocomplete="off" required>
+                <button class="chat-send" type="submit" aria-label="Send message">→</button>
+            </form>
+            <p class="chat-privacy">Messages aren't stored.</p>
+        </section>
+        <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Open chat">
+            <span class="chat-launcher-icon" aria-hidden="true">✦</span>
+            <span class="chat-launcher-label">Chat with AI</span>
+            <span class="chat-launcher-close" aria-hidden="true">×</span>
+        </button>
+    </div>
 
     <footer class="footer">
         <div class="container footer-grid">
